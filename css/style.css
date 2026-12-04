@@ -230,3 +230,13 @@ details[open]{border-color:var(--teal);box-shadow:0 4px 14px rgba(18,51,75,.07)}
 .lead-form .btn{background:var(--wa);border-color:var(--wa)}
 @media (max-width:860px){.pay{grid-template-columns:1fr}.hero .mock{transform:none}.price>*{margin-inline:1.1rem}.price>.ribbon{padding-inline:1.1rem}}
 @media (prefers-reduced-motion:reduce){.cards li{transition:none}}
+
+/* ===== גרסה 1.2 — תמונות ===== */
+figure.photo,.ex-photo{margin:0;border-radius:14px;overflow:hidden;box-shadow:var(--shadow);position:relative;background:var(--line)}
+figure.photo img,.ex-photo img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover}
+.ex-photo img{aspect-ratio:21/8}
+.photo-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1.2rem}
+.photo-row img{aspect-ratio:16/8}
+.photo figcaption{position:absolute;bottom:.8rem;inset-inline-start:.8rem;background:var(--amber);color:#1c1200;font-weight:800;padding:.15rem .9rem;border-radius:99px}
+.note-foot{margin-bottom:.3rem;font-size:.82rem}
+@media (max-width:860px){.ex-photo img{aspect-ratio:16/9}.photo-row{grid-template-columns:1fr}}
