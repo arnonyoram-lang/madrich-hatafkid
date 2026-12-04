@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800&display=swap">
-<link rel="stylesheet" href="css/style.css?v=3">
+<link rel="stylesheet" href="css/style.css?v=4">
 </head>
 <body>
 
@@ -26,6 +26,7 @@
     <a class="logo" href="#top"><span class="logo-mark" aria-hidden="true"></span>מדריך התפקיד</a>
     <button class="menu-btn" aria-label="תפריט" aria-expanded="false">☰</button>
     <nav class="nav">
+      <a href="#cost">כמה זה עולה לך</a>
       <a href="#what">מה זה</a>
       <a href="#examples">דוגמאות</a>
       <a href="#how">איך זה עובד</a>
@@ -94,6 +95,39 @@
       <li><span class="ico" aria-hidden="true">🔀</span><b>כל אחד עושה אחרת</b>אותו תפקיד, שלוש גרסאות. ואתה מתקן אחריהם.</li>
       <li><span class="ico" aria-hidden="true">⏳</span><b>אין זמן לכתוב</b>אתה יודע שצריך ספר נהלים. מי יישב לכתוב אותו?</li>
     </ul>
+  </div>
+</section>
+
+<section id="cost">
+  <div class="wrap">
+    <h2>כמה עולה לך עובד שלא נקלט</h2>
+    <p class="wide">הזמן שלך הוא רק חלק מהמחיר. כשעובד חדש עוזב אחרי חודשיים, שילמת על הגיוס, על השכר בתקופת הלימוד ועל מי שלימד אותו, ואתה מתחיל מההתחלה. זה מה שמחקרים מצאו:</p>
+    <ul class="stats">
+      <li><b>חצי שנה עד שנתיים של שכר</b>העלות של החלפת עובד אחד: בין חצי מהשכר השנתי שלו לפי שניים ממנו. החוקרים קוראים לזה "הערכה שמרנית".<a class="src" href="https://www.gallup.com/workplace/247391/fixable-problem-costs-businesses-trillion.aspx" target="_blank" rel="noopener">Gallup, 2019</a></li>
+      <li><b>3 משכורות</b>מחקר של אוניברסיטת הרווארד: גיוס כושל יכול לעלות לארגון סכום ששווה לשלוש משכורות של העובד.<a class="src" href="https://www.calcalist.co.il/articles/0,7340,L-3694770,00.html" target="_blank" rel="noopener">כלכליסט, 2016</a></li>
+      <li><b>15%</b>מהאנשים שהתחילו תפקיד חדש ב־2025 כבר לא היו בו אחרי שלושה חודשים. שנה קודם זה היה 6%.<a class="src" href="https://www.kornferry.com/insights/this-week-in-leadership/the-90-day-breakup" target="_blank" rel="noopener">Korn Ferry, ינואר 2026</a></li>
+      <li><b>"זה לא התפקיד שציפיתי לו"</b>מעסיק מאבד עובד חדש בעיקר כשהתפקיד בפועל שונה ממה שהעובד חשב. כך עלה מסקר בקרב 1,817 מנהלים.<a class="src" href="https://www.shrm.org/topics-tools/news/talent-acquisition/new-hires-skip-role-doesnt-meet-expectations" target="_blank" rel="noopener">SHRM, 2017</a></li>
+    </ul>
+
+    <div class="calc">
+      <div>
+        <h3>חשב לעצמך</h3>
+        <label for="salary">שכר חודשי של העובד (₪)</label>
+        <input id="salary" type="number" inputmode="numeric" min="3000" max="100000" step="500" value="9000">
+      </div>
+      <div class="calc-out" id="calc-out" aria-live="polite"></div>
+    </div>
+
+    <h3>מה מדריך התפקיד חוסך לך, חוץ מזמן</h3>
+    <ul class="grid-list">
+      <li><b>התאמת ציפיות לפני שמתחילים</b>: נותנים למועמד לקרוא את הגדרת התפקיד. הוא יודע למה הוא נכנס, ואתה יודע שהוא מבין.</li>
+      <li><b>גיוס חוזר</b>: פרסום, ראיונות, ועוד חודש בלי עובד.</li>
+      <li><b>שכר על תקופת לימוד ארוכה</b>: העובד לומד מהיום הראשון, ולא מחכה שיהיה לך זמן ללמד.</li>
+      <li><b>הזמן של העובד הוותיק</b> שמלמד את החדש במקום לעבוד.</li>
+      <li><b>טעויות מול לקוחות</b> בשבועות הראשונים, כשהעובד עוד מנחש.</li>
+      <li><b>הידע שנשאר</b> גם כשעובד עוזב. הבא אחריו מתחיל מהמדריך ולא מאפס.</li>
+    </ul>
+    <p class="note">המספרים לקוחים ממחקרים, רובם מארצות הברית, והם הערכות. שם, למשל, עלות הגיוס הממוצעת לעובד שאינו מנהל היא 5,475 דולר (<a class="src" href="https://www.shrm.org/in/about/press-room/shrm-releases-2025-benchmarking-reports--how-does-your-organizat" target="_blank" rel="noopener">SHRM, 2025</a>). לפי Gallup, 52% מהעוזבים מרצונם אומרים שהמנהל או הארגון יכלו למנוע את העזיבה. מדריך התפקיד לא מבטיח שעובד יישאר. הוא מטפל במה שבשליטתך: תפקיד ברור, לימוד מסודר וציפיות נכונות.</p>
   </div>
 </section>
 
@@ -265,6 +299,6 @@
   <svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path fill="currentColor" d="M12 3C6.9 3 3 6.6 3 11.2c0 2 .8 3.900 2.200 5.300L4.300 21l4.700-1.500c.9.3 2 .5 3 .5 5.100 0 9-3.600 9-8.800S17.100 3 12 3z"/></svg>
 </a>
 
-<script src="js/main.js?v=3"></script>
+<script src="js/main.js?v=4"></script>
 </body>
 </html>

@@ -116,4 +116,17 @@
     t += ' אשמח לראות מדריך תפקיד לדוגמה.';
     window.open(wa(t), '_blank', 'noopener');
   });
+
+  // מחשבון עלות עובד שלא נקלט — לפי Gallup (חצי עד פי שניים משכר שנתי) והמחקר שמצוטט בכלכליסט (3 משכורות)
+  var sal = $('#salary'), cout = $('#calc-out');
+  var nis = function (n) { return Math.round(n).toLocaleString('he-IL') + ' ₪'; };
+  function calc() {
+    var m = Math.min(100000, Math.max(0, Number(sal.value) || 0));
+    cout.textContent = '';
+    var rows = [['לפי המחקר של הרווארד (3 משכורות)', nis(m * 3)], ['לפי Gallup (חצי שנה עד שנתיים של שכר)', nis(m * 6) + ' עד ' + nis(m * 24)], ['מדריך לתפקיד, פעם אחת', '2,900 ₪ + מע"מ']];
+    rows.forEach(function (r, i) {
+      var p = el('p', i === 2 ? 'calc-row ours' : 'calc-row'); p.appendChild(el('span', null, r[0])); p.appendChild(el('b', null, r[1])); cout.appendChild(p);
+    });
+  }
+  sal.addEventListener('input', calc); calc();
 })();
