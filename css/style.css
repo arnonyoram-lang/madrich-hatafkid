@@ -240,3 +240,19 @@ figure.photo img,.ex-photo img{display:block;width:100%;height:auto;aspect-ratio
 .photo figcaption{position:absolute;bottom:.8rem;inset-inline-start:.8rem;background:var(--amber);color:#1c1200;font-weight:800;padding:.15rem .9rem;border-radius:99px}
 .note-foot{margin-bottom:.3rem;font-size:.82rem}
 @media (max-width:860px){.ex-photo img{aspect-ratio:16/9}.photo-row{grid-template-columns:1fr}}
+
+/* ===== גרסה 1.3 — עלות עובד שלא נקלט ===== */
+.stats{list-style:none;padding:0;margin:1.2rem 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(14.5rem,1fr));gap:1rem}
+.stats li{background:var(--ink);color:#dbe5eb;border-radius:var(--r);padding:1.2rem 1.2rem 1rem;display:flex;flex-direction:column;border-bottom:5px solid var(--amber)}
+.stats li:nth-child(1){border-bottom-color:var(--coral)}.stats li:nth-child(3){border-bottom-color:#4fc4b8}.stats li:nth-child(4){border-bottom-color:#7fb3dc}
+.stats b{color:#ffc04d;font-size:1.45rem;line-height:1.25;font-weight:800;margin-bottom:.4rem;text-wrap:balance}
+.src{font-size:.82rem;color:var(--muted);white-space:nowrap}
+.stats .src{color:#9fc4d6;margin-top:auto;padding-top:.6rem}
+.calc{display:grid;grid-template-columns:minmax(14rem,1fr) 2fr;gap:1.5rem;align-items:center;background:var(--sun);border-radius:var(--r);padding:1.2rem 1.4rem;margin:1.4rem 0}
+.calc h3{margin-top:0}
+.calc label{display:block;font-weight:500;margin-bottom:.25rem}
+.calc input{font:inherit;font-weight:700;font-size:1.3rem;width:100%;max-width:12rem;padding:.5rem .8rem;min-height:48px;border:2px solid var(--amber);border-radius:8px;background:#fff;color:var(--ink)}
+.calc-row{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;margin:0;padding:.55rem 0;border-bottom:1px solid #e6d3ae}
+.calc-row b{color:var(--coral);font-size:1.15rem}
+.calc-row.ours{border-bottom:0}.calc-row.ours b{color:var(--teal)}
+@media (max-width:860px){.calc{grid-template-columns:1fr;gap:.8rem}}
