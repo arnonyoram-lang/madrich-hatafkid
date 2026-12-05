@@ -130,3 +130,11 @@
   }
   sal.addEventListener('input', calc); calc();
 })();
+
+// חץ חזרה לראש העמוד: מופיע אחרי גלילה של מסך אחד בערך
+(function () {
+  var b = document.getElementById('toTop');
+  if (!b) return;
+  var show = function () { b.hidden = window.scrollY < 600; };
+  window.addEventListener('scroll', show, { passive: true }); show();
+})();
