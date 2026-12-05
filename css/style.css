@@ -283,3 +283,17 @@ figure.photo img,.ex-photo img{display:block;width:100%;height:auto;aspect-ratio
 /* נגישות (5.12.2026): טקסט כהה על כתום ועל אדום-כתום; ירוק וואטסאפ כהה יותר */
 .steps li::before,.price>.ribbon{color:#1c1200}
 :root{--wa:#157a43}
+
+/* עמודי מסמך (פרטיות, נגישות), קישור דילוג, וקישורי תחתית */
+.skip{position:absolute;inset-inline-start:.6rem;top:-4rem;z-index:100;background:#fff;color:var(--ink);font-weight:700;padding:.6rem 1rem;border-radius:8px;border:2px solid var(--ink)}
+.skip:focus{top:.6rem}
+.doc{max-width:46rem;padding-block:2.2rem 3.5rem}
+.doc h1{margin:0 0 .3rem}
+.doc h2{margin:2.2rem 0 .7rem;font-size:1.35rem}
+.doc ul{padding-inline-start:1.3rem;margin:.4rem 0 1rem}
+.doc li{margin:.35rem 0}
+.doc-date{color:#4a5d6b;font-size:.95rem;margin:0 0 1.2rem}
+.doc a{color:var(--teal-dark);font-weight:700}
+.doc-nav{display:flex !important}
+.foot-links{margin-top:.5rem !important}
+.foot-links a{text-decoration:underline}
