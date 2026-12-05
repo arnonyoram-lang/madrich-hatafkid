@@ -269,3 +269,7 @@ figure.photo img,.ex-photo img{display:block;width:100%;height:auto;aspect-ratio
 .price>.addon{margin-block:0 1.3rem}
 .price>.btn{display:block;text-align:center}
 @media (max-width:860px){.price .incl-t{margin-inline:1.1rem}.price ul.incl{grid-template-columns:1fr;margin-inline:1.1rem}}
+
+/* 1.6: עשרה פריטים בשני טורים (בלי פריט בודד בשורה האחרונה); הערה בתוך כרטיס הבוט */
+@media (min-width:861px){.grid-list.two{grid-template-columns:1fr 1fr}}
+.addon .note{margin:.2rem 0 .4rem}
