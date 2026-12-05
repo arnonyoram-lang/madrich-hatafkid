@@ -260,3 +260,12 @@ figure.photo img,.ex-photo img{display:block;width:100%;height:auto;aspect-ratio
 .calc-row b{color:var(--coral);font-size:1.15rem}
 .calc-row.ours{border-bottom:0}.calc-row.ours b{color:var(--teal)}
 @media (max-width:860px){.calc{grid-template-columns:1fr;gap:.8rem}}
+
+/* מחיר (1.5): רשימת "מה כלול" עם סימוני ✓ במקום נקודות שנחתכו בקצה הכרטיס */
+.price .incl-t{margin:0 1.6rem .5rem;font-weight:800;color:var(--ink);font-size:1.05rem}
+.price ul.incl{list-style:none;margin:0 1.6rem 1.3rem;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:.55rem 1.4rem}
+.price ul.incl li{position:relative;padding-inline-start:1.9rem;line-height:1.5}
+.price ul.incl li::before{content:"✓";position:absolute;inset-inline-start:0;top:.12rem;width:1.3rem;height:1.3rem;border-radius:50%;background:var(--mint);color:var(--teal);font-weight:800;font-size:.85rem;display:grid;place-items:center}
+.price>.addon{margin-block:0 1.3rem}
+.price>.btn{display:block;text-align:center}
+@media (max-width:860px){.price .incl-t{margin-inline:1.1rem}.price ul.incl{grid-template-columns:1fr;margin-inline:1.1rem}}
