@@ -279,3 +279,7 @@ figure.photo img,.ex-photo img{display:block;width:100%;height:auto;aspect-ratio
 .to-top:hover,.to-top:focus-visible{opacity:1}
 .to-top[hidden]{display:none}
 @media print{.to-top{display:none}}
+
+/* נגישות (5.12.2026): טקסט כהה על כתום ועל אדום-כתום; ירוק וואטסאפ כהה יותר */
+.steps li::before,.price>.ribbon{color:#1c1200}
+:root{--wa:#157a43}
