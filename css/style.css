@@ -350,3 +350,6 @@ dialog.ask label{display:grid;gap:.25rem;font-weight:500}
 .mic.on{background:#b3261e;border-color:#b3261e;color:#fff}
 .start-form{gap:1.1rem}
 .start-form .who label{font-weight:700}
+/* קו הפרדה בין שאלה לשאלה בטופס "התחל עכשיו" */
+.start-form>label:not(.hp)+label:not(.hp),.start-form .who{padding-top:1.15rem;border-top:2px solid;border-image:linear-gradient(to left,var(--teal),var(--amber) 38%,rgba(232,147,12,0) 85%) 1}
+.start-form{gap:1.15rem}
