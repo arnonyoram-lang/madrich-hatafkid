@@ -210,9 +210,7 @@
         catch (err) { sMsg.textContent = 'ההקלטה לא הצליחה. אפשר להקליד.'; }
       });
       field.parentNode.classList.add('has-mic'); field.parentNode.appendChild(bt);
-      // התיבה גדלה עם הטקסט, כדי שהשורה האחרונה לא תיכנס מתחת לכפתור
-      var grow = function () { if (field.tagName === 'TEXTAREA') { field.style.height = 'auto'; field.style.height = (field.scrollHeight + 2) + 'px'; } };
-      field.addEventListener('input', grow); field._grow = grow;
+
     });
     sf.addEventListener('submit', stopRec);
   }
@@ -253,4 +251,14 @@
     if (t && Math.abs(t.getBoundingClientRect().top) > 150) t.scrollIntoView({ behavior: 'instant', block: 'start' });
   }
   if (location.hash.length > 1) { window.addEventListener('load', function () { setTimeout(land, 120); }); }
+})();
+
+// כל תיבת כתיבה גדלה עם הטקסט במקום לגלול בתוכה (יורם, 06/12/2026)
+(function () {
+  var all = document.querySelectorAll('.start-form textarea, dialog.ask textarea');
+  Array.prototype.forEach.call(all, function (t) {
+    var grow = function () { t.style.height = 'auto'; t.style.height = (t.scrollHeight + 2) + 'px'; };
+    t._grow = grow; t.addEventListener('input', grow); t.addEventListener('focus', grow);
+  });
+  window.addEventListener('resize', function () { Array.prototype.forEach.call(all, function (t) { if (t.value) t._grow(); }); });
 })();

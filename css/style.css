@@ -359,3 +359,7 @@ dialog.ask label{display:grid;gap:.25rem;font-weight:500}
 .start-form label.has-mic .mic.on{background:#b3261e}
 .start-form label.has-mic textarea{resize:none;min-height:5.4rem;padding-bottom:2.5rem;overflow:hidden}
 .start-form label.has-mic input{padding-inline-end:5.2rem}
+/* תיבות כתיבה גדלות עם הטקסט: בלי גלילה פנימית ובלי ידית גרירה */
+.start-form textarea,dialog.ask textarea{resize:none;overflow:hidden}
+.start-form textarea[rows="1"]{min-height:48px}
+.start-form label.has-mic textarea[rows="1"]{min-height:4.6rem}
