@@ -180,6 +180,35 @@
   });
   dlg.addEventListener('close', function () { aMsg.className = 'form-msg'; Array.prototype.forEach.call(af.querySelectorAll('[hidden]'), function (x) { if (!x.classList.contains('hp')) x.hidden = false; }); });
 
+  // מענה בדיבור: ההכתבה המובנית של הדפדפן (עברית). הכפתור מופיע רק בדפדפן שתומך בה. הקול לא מגיע אלינו.
+  var SR = window.SpeechRecognition || window.webkitSpeechRecognition, rec = null, recBtn = null;
+  function stopRec() { if (rec) { try { rec.stop(); } catch (e) { /* כבר נעצר */ } } }
+  if (SR) {
+    $('#micHint').hidden = false;
+    ['sells', 'workers', 'role', 'solve'].forEach(function (name) {
+      var field = sf.elements[name], row = field.parentNode.querySelector('.qrow'), bt = el('button', 'mic', '🎙 הקלט');
+      bt.type = 'button'; bt.setAttribute('aria-pressed', 'false'); bt.setAttribute('aria-label', 'לענות בדיבור על השאלה הזו');
+      bt.addEventListener('click', function (e) {
+        e.preventDefault();
+        if (rec && recBtn === bt) { stopRec(); return; }
+        stopRec();
+        var r = new SR(); r.lang = 'he-IL'; r.continuous = true; r.interimResults = false;
+        r.onresult = function (ev) {
+          for (var i = ev.resultIndex; i < ev.results.length; i++) if (ev.results[i].isFinal) {
+            var t = ev.results[i][0].transcript.trim(), max = +field.getAttribute('maxlength') || 600;
+            if (t) field.value = ((field.value.trim() ? field.value.trim() + ' ' : '') + t).slice(0, max);
+          }
+        };
+        r.onerror = function (ev) { sMsg.textContent = ev.error === 'not-allowed' || ev.error === 'service-not-allowed' ? 'כדי להקליט צריך לאשר לדפדפן להשתמש במיקרופון. אפשר גם להקליד.' : (ev.error === 'no-speech' ? '' : 'ההקלטה לא הצליחה. אפשר לנסות שוב, או להקליד.'); };
+        r.onend = function () { bt.classList.remove('on'); bt.textContent = '🎙 הקלט'; bt.setAttribute('aria-pressed', 'false'); if (rec === r) { rec = null; recBtn = null; } };
+        try { r.start(); rec = r; recBtn = bt; sMsg.textContent = ''; bt.classList.add('on'); bt.textContent = '⏹ סיימתי לדבר'; bt.setAttribute('aria-pressed', 'true'); }
+        catch (err) { sMsg.textContent = 'ההקלטה לא הצליחה. אפשר להקליד.'; }
+      });
+      row.appendChild(bt);
+    });
+    sf.addEventListener('submit', stopRec);
+  }
+
   setMode();
   if (window.fetch) fetch(API).then(function (r) { return r.ok ? r.json() : {}; }).then(function (j) { formOn = !!j.ok; setMode(); }).catch(function () {});
 

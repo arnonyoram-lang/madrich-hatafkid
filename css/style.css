@@ -329,3 +329,24 @@ dialog.ask label{display:grid;gap:.25rem;font-weight:500}
 @media (max-width:860px){.start-form .who{grid-template-columns:1fr}.nav .btn.go{margin-top:.8rem}}
 .form-msg.ok{color:var(--teal-dark)}
 .quiz-out .cta-line .btn.ghost{border-color:#6f8799;color:#f5f2ec}
+
+/* תיקון 06/12: התפריט העליון לא נשבר לשתי שורות; מתחת ל-1200px הוא נכנס לכפתור ☰ */
+.nav a{white-space:nowrap}
+.nav{gap:1.05rem}
+@media (max-width:1200px){
+  .menu-btn{display:block}
+  .bar{position:relative}
+  .nav{display:none;position:absolute;top:100%;inset-inline:0;background:var(--ink);flex-direction:column;align-items:stretch;gap:0;padding:.4rem 16px 1rem}
+  .nav.open{display:flex}
+  .nav a:not(.btn){padding:.75rem 0;border-bottom:1px solid #264a63;font-size:1.05rem}
+  .nav .btn{margin-top:.8rem}
+}
+/* תיקון 06/12: שדות הטופס לא יוצאים מהכרטיס */
+.lead-form input,.start-form textarea,.start-form select,.ask textarea,.ask input{box-sizing:border-box;width:100%;max-width:100%;min-width:0}
+.start-form label{min-width:0}
+.start-form .qrow{display:flex;align-items:center;justify-content:space-between;gap:.6rem;flex-wrap:wrap}
+.mic{font:inherit;font-size:.92rem;font-weight:700;background:#fff;color:var(--teal);border:2px solid var(--teal);border-radius:99px;padding:.2rem .85rem;min-height:40px;cursor:pointer;white-space:nowrap}
+.mic:hover{background:#e7f3ee}
+.mic.on{background:#b3261e;border-color:#b3261e;color:#fff}
+.start-form{gap:1.1rem}
+.start-form .who label{font-weight:700}

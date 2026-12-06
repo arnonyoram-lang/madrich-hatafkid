@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800&display=swap">
-<link rel="stylesheet" href="css/style.css?v=15">
+<link rel="stylesheet" href="css/style.css?v=16">
 </head>
 <body>
 <a class="skip" href="#top">דלג לתוכן</a>
@@ -341,11 +341,12 @@
     <p class="kicker">בלי התחייבות ובלי תשלום</p>
     <h2>התחל עכשיו: חמש שאלות קצרות</h2>
     <p>אלה השאלות הראשונות של התהליך. מה שתענה כאן נכנס לשאלון הפתיחה שלך, ולא תצטרך לענות עליו שוב. אחר כך יורם חוזר אליך.</p>
+    <p id="micHint" hidden>אפשר להקליד, ואפשר לענות בדיבור: לוחצים על "🎙 הקלט" ליד השאלה, מדברים, ולוחצים שוב לסיום.</p>
     <form class="lead-form start-form" id="startForm">
-      <label><span><b>1.</b> מה העסק שלך מוכר, ולמי?</span><textarea name="sells" rows="2" maxlength="600"></textarea></label>
-      <label><span><b>2.</b> כמה אנשים עובדים בעסק, ומי עושה מה?</span><textarea name="workers" rows="2" maxlength="300"></textarea></label>
-      <label><span><b>3.</b> לאיזה תפקיד בונים את המדריך?</span><input name="role" maxlength="300" placeholder="למשל: מזכירה, איש שירות, מנהל משמרת"></label>
-      <label><span><b>4.</b> מה אתה רוצה לפתור?</span><textarea name="solve" rows="2" maxlength="800"></textarea></label>
+      <label><span class="qrow"><span><b>1.</b> מה העסק שלך מוכר, ולמי?</span></span><textarea name="sells" rows="2" maxlength="600"></textarea></label>
+      <label><span class="qrow"><span><b>2.</b> כמה אנשים עובדים בעסק, ומי עושה מה?</span></span><textarea name="workers" rows="2" maxlength="300"></textarea></label>
+      <label><span class="qrow"><span><b>3.</b> לאיזה תפקיד בונים את המדריך?</span></span><input name="role" maxlength="300" placeholder="למשל: מזכירה, איש שירות, מנהל משמרת"></label>
+      <label><span class="qrow"><span><b>4.</b> מה אתה רוצה לפתור?</span></span><textarea name="solve" rows="2" maxlength="800"></textarea></label>
       <label><span><b>5.</b> מתי אתה רוצה להתחיל?</span><select name="timing"><option>השבוע</option><option>בחודש הקרוב</option><option>בהמשך. כרגע אני בודק</option></select></label>
       <div class="who">
         <label>שם<input name="name" autocomplete="name" maxlength="80" required></label>
@@ -404,6 +405,6 @@
   </form>
 </dialog>
 
-<script src="js/main.js?v=13"></script>
+<script src="js/main.js?v=14"></script>
 </body>
 </html>

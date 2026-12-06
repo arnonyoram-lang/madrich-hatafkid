@@ -126,7 +126,9 @@ details>.in{padding:0 18px 16px}
   :root{--top:56px}
   .d-wrap{display:block}
   .d-menu-btn{display:inline-flex;align-items:center}
-  .d-tag{font-size:.9rem}
+  .d-tag{font-size:.9rem;line-height:1.2}
+  .d-menu-btn,.d-top .d-btn{white-space:nowrap}
+  .d-logo img{height:26px}
   .d-top{gap:8px;padding:0 10px}
   .d-logo img{height:30px}
   .d-top .d-btn.go{padding:.3rem .7rem;font-size:.9rem}
@@ -139,3 +141,4 @@ details>.in{padding:0 18px 16px}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.d-prog span,.d-side{transition:none}}
 @media print{.d-top,.d-side,.d-tools,.d-foot{display:none}.d-wrap{display:block}.js .d-ch{display:block}}
+@media (max-width:430px){.d-tag{display:none}.d-logo{margin-inline-end:auto}}
