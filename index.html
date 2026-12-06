@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800&display=swap">
-<link rel="stylesheet" href="css/style.css?v=14">
+<link rel="stylesheet" href="css/style.css?v=15">
 </head>
 <body>
 <a class="skip" href="#top">דלג לתוכן</a>
@@ -34,7 +34,8 @@
       <a href="#check">בדיקה של דקה</a>
       <a href="#price">מחיר</a>
       <a href="#faq">שאלות</a>
-      <a class="btn small wa" data-wa="היי יורם, ראיתי את האתר של מדריך התפקיד ואשמח לראות דוגמה." href="#contact">וואטסאפ</a>
+      <a class="btn small go" href="#start">התחל עכשיו</a>
+      <a class="btn small ghost wa" data-src="התפריט העליון" data-wa="היי יורם, אני באתר של מדריך התפקיד ויש לי שאלה." href="#start">וואטסאפ</a>
     </nav>
   </div>
 </header>
@@ -48,8 +49,8 @@
       <h1>תפסיק להסביר מההתחלה. תן לעובד את <span class="hl">מדריך התפקיד</span>.</h1>
       <p class="lead">קליטת עובד, ספר נהלים לתפקיד והכשרה עם מבחן, במקום אחד. אתה עונה על שאלות בהקלטה או בכתיבה, ואנחנו בונים לך את המדריך.</p>
       <div class="cta-row">
-        <a class="btn" href="#examples">לראות דוגמה</a>
-        <a class="btn ghost wa" data-wa="היי יורם, ראיתי את האתר של מדריך התפקיד ואשמח לראות דוגמה." href="#contact">לדבר איתנו בוואטסאפ</a>
+        <a class="btn go" href="#start">התחל עכשיו: חמש שאלות קצרות</a>
+        <a class="btn ghost" href="#examples">לראות דוגמה</a>
       </div>
       <ul class="chips">
         <li>טיוטה תוך 7 ימי עבודה</li>
@@ -118,6 +119,7 @@
       </div>
       <div class="calc-out" id="calc-out" aria-live="polite"></div>
     </div>
+    <p class="cta-line" id="calc-cta"></p>
 
     <h3>מה מדריך התפקיד חוסך לך, חוץ מזמן</h3>
     <ul class="grid-list">
@@ -164,6 +166,7 @@
     <p class="note">הדוגמאות כאן נכתבו להמחשה. המדריך שלך נכתב רק ממה שאתה מספר על העסק שלך.</p>
     <div class="tabs" role="tablist" aria-label="תפקיד לדוגמה"></div>
     <div class="ex" id="ex-panel" role="tabpanel"></div>
+    <p class="cta-line"><a class="btn go" href="#start">התחל עכשיו עם התפקיד שלך</a> <a class="btn ghost wa" data-src="הדוגמאות" data-wa="היי יורם, ראיתי את הדוגמאות באתר של מדריך התפקיד ואשמח לראות מדריך שלם." href="#start">לבקש לראות מדריך שלם</a></p>
   </div>
 </section>
 
@@ -182,6 +185,10 @@
       <li><b>העובד לומד</b>מקבל קישור, נכנס עם קוד שמגיע אליו בוואטסאפ, ולומד מהנייד או מהמחשב.</li>
     </ol>
     <p class="note">המדריך כתוב רק ממה שאמרת. אנחנו לא ממציאים עובדות על העסק שלך. מה שחסר מסומן "להשלמה".</p>
+    <div class="start-strip">
+      <p><b>את חמש השאלות הראשונות אפשר לענות כבר עכשיו.</b> בלי התחייבות ובלי תשלום. מה שתענה נכנס לשאלון הפתיחה שלך.</p>
+      <a class="btn go" href="#start">התחל עכשיו</a>
+    </div>
   </div>
 </section>
 
@@ -241,7 +248,7 @@
     <p><b>1,490 ₪ + מע"מ בתשלום אחד</b>, או 12 תשלומים של 149 ₪ + מע"מ (1,788 ₪ + מע"מ בסך הכול).</p>
     <p><b>יחד עם מדריך תפקיד: 990 ₪ + מע"מ</b>, או 12 תשלומים של 99 ₪ + מע"מ (1,188 ₪ + מע"מ בסך הכול).</p>
     <p class="note">מחיר חד־פעמי, לא מנוי.</p>
-    <a class="btn wa" data-wa="היי יורם, אני רוצה לשמוע על מדריך העסק לעובד החדש." href="#contact">אני רוצה לשמוע עוד</a>
+    <a class="btn wa" data-src="מדריך העסק לעובד החדש" data-wa="היי יורם, אני רוצה לשמוע על מדריך העסק לעובד החדש." href="#start">אני רוצה לשמוע עוד</a>
   </div>
 </section>
 
@@ -296,7 +303,7 @@
         <p><b>190 ₪ + מע"מ לחודש למדריך, כולל עובד אחד.</b> כל עובד נוסף על אותו מדריך: 50 ₪ + מע"מ לחודש. מפעילים אחרי שהמדריך מאושר. מפסיקים מתי שרוצים.</p>
         <p class="note">זה התשלום החודשי היחיד, ורק למי שבוחר בו. המדריך עצמו נשאר במחיר חד־פעמי.</p>
       </div>
-      <a class="btn wa" data-wa="היי יורם, אני רוצה לשמוע על מדריך התפקיד לעסק שלי." href="#contact">אני רוצה לשמוע עוד</a>
+      <p class="cta-line"><a class="btn go" href="#start">התחל עכשיו</a> <a class="btn ghost wa" data-src="המחיר" data-wa="היי יורם, ראיתי את המחיר של מדריך התפקיד ויש לי שאלה." href="#start">יש לי שאלה על המחיר</a></p>
     </div>
   </div>
 </section>
@@ -328,17 +335,37 @@
   </div>
 </section>
 
-<section id="contact" class="contact">
+<section id="start" class="contact">
   <div class="wrap narrow">
-    <h2>רוצה לראות מדריך אמיתי?</h2>
-    <p>רבע שעה בזום. נראה לך מדריך שכבר עובד אצלנו, ותחליט אם זה בשבילך.</p>
-    <form class="lead-form" id="lead">
-      <label>שם<input name="name" autocomplete="name" required></label>
-      <label>סוג העסק<input name="biz" placeholder="מרפאה, מוסך, משרד…"></label>
-      <label>איזה תפקיד הכי כואב לך?<input name="role" placeholder="למשל: מזכירה, איש שירות"></label>
-      <button class="btn" type="submit">לשלוח ליורם בוואטסאפ</button>
-      <p class="note">הכפתור פותח את הוואטסאפ שלך עם הודעה מוכנה. שום דבר לא נשלח בלי שתלחץ "שלח".</p>
+    <p class="kicker">בלי התחייבות ובלי תשלום</p>
+    <h2>התחל עכשיו: חמש שאלות קצרות</h2>
+    <p>אלה השאלות הראשונות של התהליך. מה שתענה כאן נכנס לשאלון הפתיחה שלך, ולא תצטרך לענות עליו שוב. אחר כך יורם חוזר אליך.</p>
+    <form class="lead-form start-form" id="startForm">
+      <label><span><b>1.</b> מה העסק שלך מוכר, ולמי?</span><textarea name="sells" rows="2" maxlength="600"></textarea></label>
+      <label><span><b>2.</b> כמה אנשים עובדים בעסק, ומי עושה מה?</span><textarea name="workers" rows="2" maxlength="300"></textarea></label>
+      <label><span><b>3.</b> לאיזה תפקיד בונים את המדריך?</span><input name="role" maxlength="300" placeholder="למשל: מזכירה, איש שירות, מנהל משמרת"></label>
+      <label><span><b>4.</b> מה אתה רוצה לפתור?</span><textarea name="solve" rows="2" maxlength="800"></textarea></label>
+      <label><span><b>5.</b> מתי אתה רוצה להתחיל?</span><select name="timing"><option>השבוע</option><option>בחודש הקרוב</option><option>בהמשך. כרגע אני בודק</option></select></label>
+      <div class="who">
+        <label>שם<input name="name" autocomplete="name" maxlength="80" required></label>
+        <label>שם העסק<input name="business" autocomplete="organization" maxlength="120"></label>
+        <label>טלפון<input name="phone" type="tel" dir="ltr" autocomplete="tel" maxlength="30" inputmode="tel"></label>
+      </div>
+      <label class="hp" aria-hidden="true">אתר<input name="website" tabindex="-1" autocomplete="off"></label>
+      <p class="form-msg" id="startMsg" role="status" aria-live="polite"></p>
+      <div class="cta-row">
+        <button class="btn go" type="submit" id="startSend">לשלוח ליורם בוואטסאפ</button>
+        <button class="btn ghost" type="button" id="startAlt" hidden></button>
+      </div>
+      <p class="note" id="startNote">הכפתור פותח את הוואטסאפ שלך עם הודעה מוכנה. שום דבר לא נשלח בלי שתלחץ "שלח".</p>
     </form>
+    <div class="start-done" id="startDone" hidden tabindex="-1">
+      <h3>קיבלנו, תודה.</h3>
+      <p>יורם יחזור אליך לטלפון שהשארת. התשובות שלך שמורות, ולא תצטרך לענות עליהן שוב.</p>
+    </div>
+    <h3 class="or">מעדיף קודם לראות מדריך אמיתי?</h3>
+    <p>רבע שעה בזום. נראה לך מדריך שכבר עובד אצלנו, ותחליט אם זה בשבילך.</p>
+    <p><a class="btn ghost wa" data-src="רבע שעה בזום" data-wa="היי יורם, אשמח לרבע שעה בזום כדי לראות מדריך תפקיד אמיתי." href="tel:+972508224522">לקבוע רבע שעה בזום</a></p>
     <p class="tel">או בטלפון: <a href="tel:+972508224522" dir="ltr">050-8224522</a></p>
   </div>
 </section>
@@ -355,10 +382,27 @@
 </footer>
 
 <a class="to-top" id="toTop" href="#top" aria-label="חזרה לראש העמוד" hidden><svg aria-hidden="true" viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V5M5 12l7-7 7 7"/></svg></a>
-<a class="wa-float wa" data-wa="היי יורם, ראיתי את האתר של מדריך התפקיד ואשמח לראות דוגמה." href="#contact" aria-label="שליחת הודעה בוואטסאפ">
+<a class="wa-float wa" data-src="הכפתור הצף" data-wa="היי יורם, אני באתר של מדריך התפקיד ואשמח לדבר." href="#start" aria-label="שליחת הודעה בוואטסאפ">
   <svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path fill="currentColor" d="M12 3C6.9 3 3 6.6 3 11.2c0 2 .8 3.900 2.200 5.300L4.300 21l4.700-1.500c.9.3 2 .5 3 .5 5.100 0 9-3.600 9-8.800S17.100 3 12 3z"/></svg>
 </a>
 
-<script src="js/main.js?v=12"></script>
+<dialog class="ask" id="askDlg" aria-labelledby="askT">
+  <form id="askForm">
+    <h2 id="askT">לכתוב ליורם</h2>
+    <p class="note">ההודעה מגיעה ישר ליורם, והוא חוזר אליך לטלפון.</p>
+    <label>ההודעה<textarea name="note" rows="3" maxlength="800" required></textarea></label>
+    <label>שם<input name="name" autocomplete="name" maxlength="80" required></label>
+    <label>טלפון<input name="phone" type="tel" dir="ltr" autocomplete="tel" maxlength="30" required></label>
+    <label class="hp" aria-hidden="true">אתר<input name="website" tabindex="-1" autocomplete="off"></label>
+    <p class="form-msg" id="askMsg" role="status" aria-live="polite"></p>
+    <div class="cta-row">
+      <button class="btn go" type="submit">לשלוח ליורם</button>
+      <a class="btn ghost" id="askWa" target="_blank" rel="noopener" href="#start">לפתוח וואטסאפ במקום</a>
+      <button class="btn ghost" type="button" id="askClose">סגור</button>
+    </div>
+  </form>
+</dialog>
+
+<script src="js/main.js?v=13"></script>
 </body>
 </html>

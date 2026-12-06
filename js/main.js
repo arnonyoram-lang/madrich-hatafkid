@@ -1,4 +1,4 @@
-// מדריך התפקיד — תפריט, קישורי וואטסאפ, דוגמאות, בדיקה של דקה, טופס פנייה.
+// מדריך התפקיד — תפריט, קישורי וואטסאפ, דוגמאות, בדיקה של דקה, "התחל עכשיו", ו"לכתוב ליורם" במחשב.
 (function () {
   'use strict';
   var PHONE = '972508224522';
@@ -6,8 +6,22 @@
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var el = function (tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
 
-  // קישורי וואטסאפ: בלי JS הם מובילים לטופס הפנייה
-  document.querySelectorAll('a.wa').forEach(function (a) { a.href = wa(a.dataset.wa); a.target = '_blank'; a.rel = 'noopener'; });
+  // לכל כפתור וואטסאפ פתיח משלו (data-wa), כדי שיורם יידע מה הביא כל פונה, בלי שום כלי מעקב.
+  // בלי JS הכפתורים מובילים ל"התחל עכשיו".
+  function waLink(a) { a.href = wa(a.dataset.wa); a.target = '_blank'; a.rel = 'noopener'; return a; }
+  document.querySelectorAll('a.wa').forEach(waLink);
+
+  // בטלפון וואטסאפ הוא הדרך הנוחה. במחשב הוא נוח פחות, ולכן שם הכפתורים פותחים טופס קצר שמגיע ישר ליורם —
+  // אבל רק אם קבלת הטפסים פעילה אצלנו (שואלים פעם אחת בטעינה). אם לא, הכול נשאר וואטסאפ.
+  var API = /^(127\.0\.0\.1|localhost)$/.test(location.hostname) ? 'http://127.0.0.1:5191/lead' : 'https://anshim-tovim-hats-production.up.railway.app/lead';
+  var mobile = (window.matchMedia && window.matchMedia('(pointer: coarse)').matches) || /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+  var formOn = false;
+  function sendLead(data) {
+    return fetch(API, { method: 'POST', headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify(data) })
+      .then(function (r) { return r.ok ? r.json() : Promise.reject(r.status); })
+      .then(function (j) { return j && j.ok ? true : Promise.reject(0); });
+  }
+  var phoneOk = function (p) { var d = String(p).replace(/\D/g, ''); return d.length >= 9 && d.length <= 13; };
 
   // תפריט נייד
   var btn = $('.menu-btn'), nav = $('.nav');
@@ -100,22 +114,74 @@
     out.appendChild(el('p', 'quiz-score', 'סימנת ' + n + ' מתוך 6'));
     out.appendChild(el('p', 'quiz-text', text));
     if (n > 0) {
-      var a = el('a', 'btn', 'לדבר עם יורם על זה'); a.target = '_blank'; a.rel = 'noopener';
-      a.href = wa('היי יורם, עשיתי את הבדיקה באתר של מדריך התפקיד וסימנתי ' + n + ' מתוך 6. אשמח לדבר.');
-      out.appendChild(a);
+      var row = el('p', 'cta-line'), go = el('a', 'btn go', 'התחל עכשיו'); go.href = '#start';
+      var a = el('a', 'btn ghost wa', 'לדבר עם יורם על זה');
+      a.dataset.src = 'בדיקה של דקה'; a.dataset.wa = 'היי יורם, עשיתי את הבדיקה באתר של מדריך התפקיד וסימנתי ' + n + ' מתוך 6. אשמח לדבר.';
+      row.appendChild(go); row.appendChild(waLink(a)); out.appendChild(row);
     }
   });
 
-  // טופס פנייה → וואטסאפ. שום דבר לא נשלח עד שהגולש לוחץ "שלח" בוואטסאפ.
-  $('#lead').addEventListener('submit', function (e) {
+  // "התחל עכשיו": חמש השאלות הראשונות של שאלון הפתיחה. בטלפון → הודעת וואטסאפ מוכנה (שום דבר לא נשלח עד שהגולש לוחץ "שלח").
+  // במחשב, כשקבלת הטפסים פעילה → נשלח אלינו. הכותרות בהודעה קבועות: לפיהן המערכת שלנו מזהה את התשובות.
+  var sf = $('#startForm'), sSend = $('#startSend'), sAlt = $('#startAlt'), sNote = $('#startNote'), sMsg = $('#startMsg'), sDone = $('#startDone');
+  var LABELS = [['name', 'שם'], ['business', 'עסק'], ['phone', 'טלפון'], ['sells', 'מה העסק מוכר ולמי'], ['workers', 'כמה עובדים ומי עושה מה'], ['role', 'התפקיד'], ['solve', 'מה אני רוצה לפתור'], ['timing', 'מתי להתחיל']];
+  var mode = 'wa';
+  function fields() { var o = {}; LABELS.forEach(function (l) { o[l[0]] = sf.elements[l[0]].value.trim(); }); o.website = sf.elements.website.value; return o; }
+  function startText(o) {
+    var t = 'היי יורם, מילאתי "התחל עכשיו" באתר של מדריך התפקיד.';
+    LABELS.forEach(function (l) { if (o[l[0]]) t += '\n' + l[1] + ': ' + o[l[0]]; });
+    return t;
+  }
+  function startWa() {
+    var o = fields();
+    if (!o.name) { sMsg.textContent = 'חסר שם.'; sf.elements.name.focus(); return; }
+    sMsg.textContent = ''; window.open(wa(startText(o)), '_blank', 'noopener');
+  }
+  function startForm() {
+    var o = fields();
+    if (!o.name) { sMsg.textContent = 'חסר שם.'; sf.elements.name.focus(); return; }
+    if (!phoneOk(o.phone)) { sMsg.textContent = 'חסר מספר טלפון, כדי שיורם יוכל לחזור אליך.'; sf.elements.phone.focus(); return; }
+    o.source = 'התחל עכשיו'; sMsg.textContent = ''; sSend.disabled = sAlt.disabled = true;
+    sendLead(o).then(function () { sf.hidden = true; sDone.hidden = false; sDone.focus(); })
+      .catch(function () { sSend.disabled = sAlt.disabled = false; sMsg.textContent = 'השליחה לא הצליחה. אפשר לנסות שוב, או לשלוח בוואטסאפ.'; });
+  }
+  function setMode() {
+    mode = formOn && !mobile ? 'form' : 'wa';
+    sSend.textContent = mode === 'form' ? 'לשלוח ליורם' : 'לשלוח ליורם בוואטסאפ';
+    sAlt.hidden = !formOn;
+    sAlt.textContent = mode === 'form' ? 'לשלוח בוואטסאפ במקום' : 'לשלוח בלי וואטסאפ';
+    sNote.textContent = mode === 'form' ? 'התשובות נשלחות אלינו ונשמרות רק כדי לחזור אליך ולהתחיל את התהליך.' : 'הכפתור פותח את הוואטסאפ שלך עם הודעה מוכנה. שום דבר לא נשלח בלי שתלחץ "שלח".';
+  }
+  sf.addEventListener('submit', function (e) { e.preventDefault(); (mode === 'form' ? startForm : startWa)(); });
+  sAlt.addEventListener('click', function () { (mode === 'form' ? startWa : startForm)(); });
+
+  // "לכתוב ליורם": במחשב, כפתור וואטסאפ פותח חלון קטן עם ההודעה של אותו כפתור, שם וטלפון.
+  var dlg = $('#askDlg'), af = $('#askForm'), aMsg = $('#askMsg'), aWa = $('#askWa'), askSrc = '';
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a.wa');
+    if (!a || mobile || !formOn || !dlg.showModal) return;
     e.preventDefault();
-    var f = e.target, v = function (n) { return f.elements[n].value.trim(); };
-    var t = 'היי יורם, אני ' + v('name') + '.';
-    if (v('biz')) t += ' העסק שלי: ' + v('biz') + '.';
-    if (v('role')) t += ' התפקיד שהכי כואב לי: ' + v('role') + '.';
-    t += ' אשמח לראות מדריך תפקיד לדוגמה.';
-    window.open(wa(t), '_blank', 'noopener');
+    askSrc = a.dataset.src || ''; af.reset(); aMsg.textContent = '';
+    af.elements.note.value = a.dataset.wa.replace(/^היי יורם, /, '');
+    aWa.href = wa(a.dataset.wa);
+    Array.prototype.forEach.call(af.querySelectorAll('label, .cta-row, .note'), function (x) { x.hidden = false; });
+    dlg.showModal(); af.elements.name.focus();
   });
+  $('#askClose').addEventListener('click', function () { dlg.close(); });
+  af.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var o = { name: af.elements.name.value.trim(), phone: af.elements.phone.value.trim(), note: af.elements.note.value.trim(), website: af.elements.website.value, source: askSrc };
+    if (!phoneOk(o.phone)) { aMsg.textContent = 'צריך מספר טלפון תקין, כדי שיורם יוכל לחזור אליך.'; af.elements.phone.focus(); return; }
+    var bt = af.querySelector('button[type=submit]'); bt.disabled = true;
+    sendLead(o).then(function () {
+      Array.prototype.forEach.call(af.querySelectorAll('label, .note, .cta-row > :not(#askClose)'), function (x) { x.hidden = true; });
+      bt.disabled = false; aMsg.textContent = 'קיבלנו, תודה. יורם יחזור אליך לטלפון שהשארת.'; aMsg.className = 'form-msg ok'; $('#askClose').focus();
+    }).catch(function () { bt.disabled = false; aMsg.className = 'form-msg'; aMsg.textContent = 'השליחה לא הצליחה. אפשר לנסות שוב, או לפתוח וואטסאפ.'; });
+  });
+  dlg.addEventListener('close', function () { aMsg.className = 'form-msg'; Array.prototype.forEach.call(af.querySelectorAll('[hidden]'), function (x) { if (!x.classList.contains('hp')) x.hidden = false; }); });
+
+  setMode();
+  if (window.fetch) fetch(API).then(function (r) { return r.ok ? r.json() : {}; }).then(function (j) { formOn = !!j.ok; setMode(); }).catch(function () {});
 
   // מחשבון עלות עובד שלא נקלט — לפי Gallup (חצי עד פי שניים משכר שנתי) והמחקר שמצוטט בכלכליסט (3 משכורות)
   var sal = $('#salary'), cout = $('#calc-out');
@@ -128,7 +194,11 @@
       var p = el('p', i === 2 ? 'calc-row ours' : 'calc-row'); p.appendChild(el('span', null, r[0])); p.appendChild(el('b', null, r[1])); cout.appendChild(p);
     });
   }
-  sal.addEventListener('input', calc); calc();
+  // כפתור מתחת למחשבון: הפתיח כולל את השכר שהוזן.
+  var ccta = $('#calc-cta'), cgo = el('a', 'btn go', 'התחל עכשיו'), cwa = el('a', 'btn ghost wa', 'לדבר עם יורם על החישוב');
+  cgo.href = '#start'; cwa.dataset.src = 'המחשבון'; ccta.appendChild(cgo); ccta.appendChild(cwa);
+  function calcCta() { cwa.dataset.wa = 'היי יורם, עשיתי את החישוב באתר של מדריך התפקיד (שכר של ' + nis(Number(sal.value) || 0) + '). אשמח לדבר.'; waLink(cwa); }
+  sal.addEventListener('input', function () { calc(); calcCta(); }); calc(); calcCta();
 })();
 
 // חץ חזרה לראש העמוד: מופיע אחרי גלילה של מסך אחד בערך
