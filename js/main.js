@@ -27,6 +27,9 @@
   var btn = $('.menu-btn'), nav = $('.nav');
   btn.addEventListener('click', function () { var o = nav.classList.toggle('open'); btn.setAttribute('aria-expanded', o); });
   nav.addEventListener('click', function (e) { if (e.target.tagName === 'A') { nav.classList.remove('open'); btn.setAttribute('aria-expanded', false); } });
+  var shut = function () { nav.classList.remove('open'); btn.setAttribute('aria-expanded', false); };
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') shut(); });
+  document.addEventListener('click', function (e) { if (nav.classList.contains('open') && !nav.contains(e.target) && !btn.contains(e.target)) shut(); });
 
   // דוגמאות — נכתבו להמחשה בלבד
   var EX = [
