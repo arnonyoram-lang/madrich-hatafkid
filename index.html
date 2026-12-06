@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800&display=swap">
-<link rel="stylesheet" href="css/style.css?v=19">
+<link rel="stylesheet" href="css/style.css?v=20">
 </head>
 <body>
 <a class="skip" href="#top">דלג לתוכן</a>
@@ -253,11 +253,38 @@
   </div>
 </section>
 
-<section id="map">
+<section id="all" class="contact">
   <div class="wrap narrow">
-    <h2>מתנה לכל לקוח: מפת התפקידים של העסק</h2>
-    <p>יחד עם המדריך הראשון אתה מקבל מפה של כל התפקידים בעסק: מי עושה כל תפקיד, ולאיזה תפקיד כבר יש מדריך כתוב.</p>
-    <p>במבט אחד רואים איפה העסק תלוי בזיכרון של אדם אחד, ומה כדאי לכתוב אחר כך. בלי תשלום נוסף.</p>
+    <p class="kicker">הצעה לכל העסק</p>
+    <h2>רוצה מדריך התפקיד לכל בעלי התפקידים בעסק?</h2>
+    <p>ספר לנו על העסק ועל כל בעלי התפקידים בו, ואנחנו נכין לך הצעה מפתה שמקיפה את כולם.</p>
+    <ul class="all-get">
+      <li>תמונת העסק בדף אחד: מי עושה מה.</li>
+      <li>מה שווה לבדוק: מטלה שמופיעה אצל שני אנשים, מטלה שאין לה אחראי, ומה נעצר כשאדם אחד לא נמצא.</li>
+      <li>הצעת מחיר אחת לכל בעלי התפקידים, יחד או אחד אחרי השני.</li>
+    </ul>
+    <p>בלי התחייבות ובלי תשלום.</p>
+    <form class="lead-form start-form all-form" id="allForm">
+      <label><span><b>העסק:</b> מה הוא מוכר, ולמי?</span><textarea name="sells" rows="2" maxlength="600"></textarea></label>
+      <div id="allRoles"></div>
+      <p class="all-add"><button class="btn ghost small" type="button" id="allAdd">＋ עוד בעל תפקיד</button> <span class="note">כותבים גם תפקידים שאתה עושה בעצמך. אפשר לכתוב שם, או רק "עובד" ו"אני".</span></p>
+      <div class="who">
+        <label>שם<input name="name" autocomplete="name" maxlength="80" required></label>
+        <label>שם העסק<input name="business" autocomplete="organization" maxlength="120"></label>
+        <label>טלפון<input name="phone" type="tel" dir="ltr" autocomplete="tel" maxlength="30" inputmode="tel"></label>
+      </div>
+      <label class="hp" aria-hidden="true">אתר<input name="website" tabindex="-1" autocomplete="off"></label>
+      <p class="form-msg" id="allMsg" role="status" aria-live="polite"></p>
+      <div class="cta-row">
+        <button class="btn go" type="submit" id="allSend">לקבל הצעה לכל בעלי התפקידים</button>
+        <button class="btn ghost" type="button" id="allAlt" hidden></button>
+      </div>
+      <p class="note" id="allNote"></p>
+    </form>
+    <div class="start-done" id="allDone" hidden tabindex="-1">
+      <h3>קיבלנו, תודה.</h3>
+      <p>יורם יעבור על מה שכתבת ויחזור אליך עם תמונת העסק ועם הצעה לכל בעלי התפקידים.</p>
+    </div>
   </div>
 </section>
 
@@ -295,7 +322,7 @@
         <li>כתיבת המדריך המלא, כולל מבחן</li>
         <li>שנה של אחסון, כניסה אישית לכל עובד ומעקב</li>
         <li>עדכונים קטנים במשך השנה</li>
-        <li>מפת התפקידים של העסק, מתנה</li>
+        <li>תמונת העסק, מתנה: <a href="#all">מי עושה מה, ומה שווה לבדוק</a></li>
       </ul>
       <div class="addon">
         <h3>שדרוג מומלץ: בוט תזכורות</h3>
@@ -326,7 +353,7 @@
     <details><summary>אפשר לשלם בתשלומים?</summary><p>כן. תשלום אחד של 2,900 ₪ + מע"מ, או 12 תשלומים של 290 ₪ + מע"מ בכרטיס אשראי. בשני המקרים זה מחיר חד־פעמי למדריך, לא מנוי.</p></details>
     <details><summary>העובד צריך להתקין משהו?</summary><p>לא. הוא מקבל קישור, כותב את מספר הטלפון שלו ומקבל קוד בוואטסאפ. אין סיסמה לזכור. המדריך נפתח בנייד ובמחשב.</p></details>
     <details><summary>זה מתאים לתחום שלי?</summary><p>כל תפקיד שאתה יכול להסביר בדיבור אפשר לכתוב: מרפאה, מוסך, משרד, חנות, חברת שירות, קבלן. המדריך בנוי מהידע שלך, לא מתבנית כללית.</p></details>
-    <details><summary>יש לי כמה תפקידים בעסק. מה עושים?</summary><p>מתחילים מתפקיד אחד, זה שהכי כואב. כל תפקיד הוא מדריך נפרד, ולכל מדריך יש עלות נוספת: 2,900 ₪ + מע"מ למדריך. שלושה תפקידים הם שלושה מדריכים ושלושה תשלומים.</p></details>
+    <details><summary>יש לי כמה תפקידים בעסק. מה עושים?</summary><p>מתחילים מתפקיד אחד, זה שהכי כואב. כל תפקיד הוא מדריך נפרד, ולכל מדריך יש עלות נוספת: 2,900 ₪ + מע"מ למדריך. שלושה תפקידים הם שלושה מדריכים ושלושה תשלומים. רוצה מדריך לכל בעלי התפקידים? <a href="#all">ספר לנו מי עושה מה</a>, ונכין לך הצעה אחת לכולם.</p></details>
     <details><summary>מה זה מדריך העסק לעובד החדש?</summary><p>מדריך אחד לכל העובדים, בלי קשר לתפקיד: מי אנחנו, שעות וחופשות, למי פונים, איך מדברים עם לקוח, ומה מותר ומה אסור. אתה עונה על שאלות מוכנות, וכל עובד חדש מקבל אותו ביום הראשון. 1,490 ₪ + מע"מ, או 12 תשלומים של 149 ₪ + מע"מ. כשמזמינים אותו יחד עם מדריך תפקיד: 990 ₪ + מע"מ, או 12 תשלומים של 99 ₪ + מע"מ. <a href="#staff">עוד על זה</a>.</p></details>
     <details><summary>מה אם התפקיד משתנה?</summary><p>עדכונים קטנים כלולים במשך השנה הראשונה. שולחים לנו מה השתנה, ואנחנו מעדכנים.</p></details>
     <details><summary>זה מחליף חפיפה?</summary><p>זה מקצר אותה. העובד מגיע אליך אחרי שלמד את הבסיס לבד, והזמן שלך הולך לשאלות האמיתיות ולא להסבר הראשון.</p></details>
@@ -405,6 +432,6 @@
   </form>
 </dialog>
 
-<script src="js/main.js?v=19"></script>
+<script src="js/main.js?v=20"></script>
 </body>
 </html>

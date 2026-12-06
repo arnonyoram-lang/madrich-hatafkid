@@ -215,8 +215,69 @@
     sf.addEventListener('submit', stopRec);
   }
 
-  setMode();
-  if (window.fetch) fetch(API).then(function (r) { return r.ok ? r.json() : {}; }).then(function (j) { formOn = !!j.ok; setMode(); }).catch(function () {});
+  // "הצעה לכל בעלי התפקידים": העסק, ולכל בעל תפקיד — התפקיד, מי עושה אותו והמטלות העיקריות. עד 12.
+  // הכותרות בהודעת הוואטסאפ קבועות ("תפקיד 1", "מי עושה", "מטלות"): לפיהן המערכת שלנו מזהה אותן.
+  var allF = $('#allForm'), allBox = $('#allRoles'), allAdd = $('#allAdd'), allSend = $('#allSend'), allAlt = $('#allAlt'), allNote = $('#allNote'), allMsg = $('#allMsg'), allDone = $('#allDone');
+  var MAX_ROLES = 12, allMode = 'wa';
+  function growBox(t) { var g = function () { t.style.height = 'auto'; t.style.height = (t.scrollHeight + 2) + 'px'; }; t.addEventListener('input', g); t.addEventListener('focus', g); }
+  function field(label, node) { var l = el('label'); l.appendChild(el('span', null, label)); l.appendChild(node); return l; }
+  function addRole(focus) {
+    var n = allBox.children.length + 1;
+    if (n > MAX_ROLES) return;
+    var fs = el('fieldset', 'role-row'), top = el('div', 'role-top');
+    var title = el('input'), holder = el('input'), tasks = el('textarea');
+    title.maxLength = 80; title.placeholder = 'למשל: מזכירה'; title.dataset.k = 'title';
+    holder.maxLength = 80; holder.placeholder = 'שם, או "אני"'; holder.dataset.k = 'holder';
+    tasks.maxLength = 400; tasks.rows = 2; tasks.placeholder = 'מה הוא עושה בפועל, בכמה מילים'; tasks.dataset.k = 'tasks'; growBox(tasks);
+    fs.appendChild(el('legend', null, 'בעל תפקיד ' + n));
+    top.appendChild(field('התפקיד', title)); top.appendChild(field('מי עושה אותו', holder));
+    fs.appendChild(top); fs.appendChild(field('המטלות העיקריות', tasks));
+    allBox.appendChild(fs);
+    allAdd.hidden = n >= MAX_ROLES;
+    if (focus) title.focus();
+  }
+  function allData() {
+    var roles = [];
+    Array.prototype.forEach.call(allBox.children, function (fs) {
+      var r = {}; Array.prototype.forEach.call(fs.querySelectorAll('[data-k]'), function (x) { r[x.dataset.k] = x.value.trim(); });
+      if (r.title) roles.push(r);
+    });
+    return { name: allF.elements.name.value.trim(), business: allF.elements.business.value.trim(), phone: allF.elements.phone.value.trim(), sells: allF.elements.sells.value.trim(), website: allF.elements.website.value, roles: roles, source: 'הצעה לכל התפקידים' };
+  }
+  function allText(o) {
+    var t = 'היי יורם, אשמח להצעה למדריך התפקיד לכל בעלי התפקידים בעסק.';
+    [['name', 'שם'], ['business', 'עסק'], ['phone', 'טלפון'], ['sells', 'מה העסק מוכר ולמי']].forEach(function (l) { if (o[l[0]]) t += '\n' + l[1] + ': ' + o[l[0]]; });
+    o.roles.forEach(function (r, i) { t += '\nתפקיד ' + (i + 1) + ': ' + r.title; if (r.holder) t += '\nמי עושה: ' + r.holder; if (r.tasks) t += '\nמטלות: ' + r.tasks; });
+    return t + '\nמקור: ' + o.source;
+  }
+  function allCheck(o, needPhone) {
+    if (!o.roles.length) { allMsg.textContent = 'צריך לפחות בעל תפקיד אחד: שם התפקיד.'; allBox.querySelector('input').focus(); return false; }
+    if (!o.name) { allMsg.textContent = 'חסר שם.'; allF.elements.name.focus(); return false; }
+    if (needPhone && !phoneOk(o.phone)) { allMsg.textContent = 'חסר מספר טלפון, כדי שיורם יוכל לחזור אליך.'; allF.elements.phone.focus(); return false; }
+    allMsg.textContent = ''; return true;
+  }
+  function allWa() { var o = allData(); if (allCheck(o, false)) window.open(wa(allText(o)), '_blank', 'noopener'); }
+  function allPost() {
+    var o = allData();
+    if (!allCheck(o, true)) return;
+    allSend.disabled = allAlt.disabled = true;
+    sendLead(o).then(function () { allF.hidden = true; allDone.hidden = false; allDone.focus(); })
+      .catch(function () { allSend.disabled = allAlt.disabled = false; allMsg.textContent = 'השליחה לא הצליחה. אפשר לנסות שוב, או לשלוח בוואטסאפ.'; });
+  }
+  function setAll() {
+    allMode = formOn && !mobile ? 'form' : 'wa';
+    allSend.textContent = allMode === 'form' ? 'לקבל הצעה לכל בעלי התפקידים' : 'לשלוח ליורם בוואטסאפ ולקבל הצעה';
+    allAlt.hidden = !formOn;
+    allAlt.textContent = allMode === 'form' ? 'לשלוח בוואטסאפ במקום' : 'לשלוח בלי וואטסאפ';
+    allNote.textContent = allMode === 'form' ? 'מה שכתבת נשלח אלינו ונשמר רק כדי להכין לך את ההצעה ולחזור אליך.' : 'הכפתור פותח את הוואטסאפ שלך עם הודעה מוכנה. שום דבר לא נשלח בלי שתלחץ "שלח".';
+  }
+  addRole(); addRole(); addRole();
+  allAdd.addEventListener('click', function () { addRole(true); });
+  allF.addEventListener('submit', function (e) { e.preventDefault(); (allMode === 'form' ? allPost : allWa)(); });
+  allAlt.addEventListener('click', function () { (allMode === 'form' ? allWa : allPost)(); });
+
+  setMode(); setAll();
+  if (window.fetch) fetch(API).then(function (r) { return r.ok ? r.json() : {}; }).then(function (j) { formOn = !!j.ok; setMode(); setAll(); }).catch(function () {});
 
   // מחשבון עלות עובד שלא נקלט — לפי Gallup (חצי עד פי שניים משכר שנתי) והמחקר שמצוטט בכלכליסט (3 משכורות)
   var sal = $('#salary'), cout = $('#calc-out');

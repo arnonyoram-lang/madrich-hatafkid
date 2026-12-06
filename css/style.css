@@ -363,3 +363,16 @@ dialog.ask label{display:grid;gap:.25rem;font-weight:500}
 .start-form textarea,dialog.ask textarea{resize:none;overflow:hidden}
 .start-form textarea[rows="1"]{min-height:48px}
 .start-form label.has-mic textarea[rows="1"]{min-height:4.6rem}
+/* "הצעה לכל בעלי התפקידים": רשימת מה מקבלים, ושורה לכל בעל תפקיד */
+.all-get{margin:.6rem 0 1rem;padding:0;list-style:none;display:grid;gap:.45rem}
+.all-get li{padding-inline-start:1.6rem;position:relative}
+.all-get li::before{content:"✓";position:absolute;inset-inline-start:0;color:#ffc04d;font-weight:800}
+.all-form #allRoles{display:grid;gap:1.15rem}
+.all-form .role-row{border:0;margin:0;padding:1.15rem 0 0;min-width:0;display:grid;gap:.7rem;border-top:2px solid;border-image:linear-gradient(to left,var(--teal),var(--amber) 38%,rgba(232,147,12,0) 85%) 1}
+.all-form .role-row legend{float:inline-start;width:100%;padding:0;margin-bottom:.1rem;font-weight:800;color:var(--teal)}
+.all-form .role-top{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;clear:both}
+.all-form .role-row input{font:inherit;padding:.6rem .8rem;border:1px solid #b9b2a3;border-radius:8px;min-height:48px;background:#fff;color:var(--text);width:100%;box-sizing:border-box}
+.all-form .all-add{margin:0;display:flex;flex-wrap:wrap;align-items:center;gap:.6rem 1rem}
+.all-form .all-add .note{margin:0;flex:1 1 16rem}
+@media (max-width:600px){.all-form .role-top{grid-template-columns:1fr}}
+.lead-form[hidden],.start-done[hidden]{display:none}
