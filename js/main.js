@@ -129,10 +129,12 @@
   var sf = $('#startForm'), sSend = $('#startSend'), sAlt = $('#startAlt'), sNote = $('#startNote'), sMsg = $('#startMsg'), sDone = $('#startDone');
   var LABELS = [['name', 'שם'], ['business', 'עסק'], ['phone', 'טלפון'], ['sells', 'מה העסק מוכר ולמי'], ['workers', 'כמה עובדים ומי עושה מה'], ['role', 'התפקיד'], ['solve', 'מה אני רוצה לפתור'], ['timing', 'מתי להתחיל']];
   var mode = 'wa';
+  var fromDemo = /[?&]from=demo\b/.test(location.search); // הגיע מכפתור "התחל עכשיו" שבמדריך לדוגמה
   function fields() { var o = {}; LABELS.forEach(function (l) { o[l[0]] = sf.elements[l[0]].value.trim(); }); o.website = sf.elements.website.value; return o; }
   function startText(o) {
-    var t = 'היי יורם, מילאתי "התחל עכשיו" באתר של מדריך התפקיד.';
+    var t = fromDemo ? 'היי יורם, קראתי את המדריך לדוגמה ומילאתי "התחל עכשיו" באתר של מדריך התפקיד.' : 'היי יורם, מילאתי "התחל עכשיו" באתר של מדריך התפקיד.';
     LABELS.forEach(function (l) { if (o[l[0]]) t += '\n' + l[1] + ': ' + o[l[0]]; });
+    if (fromDemo) t += '\nמקור: אחרי המדריך לדוגמה';
     return t;
   }
   function startWa() {
@@ -144,7 +146,7 @@
     var o = fields();
     if (!o.name) { sMsg.textContent = 'חסר שם.'; sf.elements.name.focus(); return; }
     if (!phoneOk(o.phone)) { sMsg.textContent = 'חסר מספר טלפון, כדי שיורם יוכל לחזור אליך.'; sf.elements.phone.focus(); return; }
-    o.source = 'התחל עכשיו'; sMsg.textContent = ''; sSend.disabled = sAlt.disabled = true;
+    o.source = fromDemo ? 'התחל עכשיו · אחרי המדריך לדוגמה' : 'התחל עכשיו'; sMsg.textContent = ''; sSend.disabled = sAlt.disabled = true;
     sendLead(o).then(function () { sf.hidden = true; sDone.hidden = false; sDone.focus(); })
       .catch(function () { sSend.disabled = sAlt.disabled = false; sMsg.textContent = 'השליחה לא הצליחה. אפשר לנסות שוב, או לשלוח בוואטסאפ.'; });
   }
@@ -239,4 +241,13 @@
   if (!b) return;
   var show = function () { b.hidden = window.scrollY < 600; };
   window.addEventListener('scroll', show, { passive: true }); show();
+})();
+
+// מי שמגיע מעמוד אחר עם קישור לקטע (למשל "התחל עכשיו" במדריך לדוגמה) נוחת ישר על הקטע, בלי גלילה איטית שלפעמים לא קורית.
+(function () {
+  function land() {
+    var id = decodeURIComponent(location.hash.slice(1)), t = id && document.getElementById(id);
+    if (t && Math.abs(t.getBoundingClientRect().top) > 150) t.scrollIntoView({ behavior: 'instant', block: 'start' });
+  }
+  if (location.hash.length > 1) { window.addEventListener('load', function () { setTimeout(land, 120); }); }
 })();
