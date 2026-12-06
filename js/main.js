@@ -191,7 +191,7 @@
   if (SR) {
     $('#micHint').hidden = false;
     ['sells', 'workers', 'role', 'solve'].forEach(function (name) {
-      var field = sf.elements[name], row = field.parentNode.querySelector('.qrow'), bt = el('button', 'mic', '🎙 הקלט');
+      var field = sf.elements[name], bt = el('button', 'mic', '🎙 הקלט');
       bt.type = 'button'; bt.setAttribute('aria-pressed', 'false'); bt.setAttribute('aria-label', 'לענות בדיבור על השאלה הזו');
       bt.addEventListener('click', function (e) {
         e.preventDefault();
@@ -201,15 +201,18 @@
         r.onresult = function (ev) {
           for (var i = ev.resultIndex; i < ev.results.length; i++) if (ev.results[i].isFinal) {
             var t = ev.results[i][0].transcript.trim(), max = +field.getAttribute('maxlength') || 600;
-            if (t) field.value = ((field.value.trim() ? field.value.trim() + ' ' : '') + t).slice(0, max);
+            if (t) { field.value = ((field.value.trim() ? field.value.trim() + ' ' : '') + t).slice(0, max); if (field._grow) field._grow(); }
           }
         };
         r.onerror = function (ev) { sMsg.textContent = ev.error === 'not-allowed' || ev.error === 'service-not-allowed' ? 'כדי להקליט צריך לאשר לדפדפן להשתמש במיקרופון. אפשר גם להקליד.' : (ev.error === 'no-speech' ? '' : 'ההקלטה לא הצליחה. אפשר לנסות שוב, או להקליד.'); };
         r.onend = function () { bt.classList.remove('on'); bt.textContent = '🎙 הקלט'; bt.setAttribute('aria-pressed', 'false'); if (rec === r) { rec = null; recBtn = null; } };
-        try { r.start(); rec = r; recBtn = bt; sMsg.textContent = ''; bt.classList.add('on'); bt.textContent = '⏹ סיימתי לדבר'; bt.setAttribute('aria-pressed', 'true'); }
+        try { r.start(); rec = r; recBtn = bt; sMsg.textContent = ''; bt.classList.add('on'); bt.textContent = '⏹ סיום'; bt.setAttribute('aria-pressed', 'true'); }
         catch (err) { sMsg.textContent = 'ההקלטה לא הצליחה. אפשר להקליד.'; }
       });
-      row.appendChild(bt);
+      field.parentNode.classList.add('has-mic'); field.parentNode.appendChild(bt);
+      // התיבה גדלה עם הטקסט, כדי שהשורה האחרונה לא תיכנס מתחת לכפתור
+      var grow = function () { if (field.tagName === 'TEXTAREA') { field.style.height = 'auto'; field.style.height = (field.scrollHeight + 2) + 'px'; } };
+      field.addEventListener('input', grow); field._grow = grow;
     });
     sf.addEventListener('submit', stopRec);
   }
