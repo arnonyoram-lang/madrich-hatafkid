@@ -148,7 +148,7 @@
     if (!phoneOk(o.phone)) { sMsg.textContent = 'חסר מספר טלפון, כדי שיורם יוכל לחזור אליך.'; sf.elements.phone.focus(); return; }
     o.source = fromDemo ? 'התחל עכשיו · אחרי המדריך לדוגמה' : 'התחל עכשיו'; sMsg.textContent = ''; sSend.disabled = sAlt.disabled = true;
     sendLead(o).then(function () { sf.hidden = true; sDone.hidden = false; sDone.focus(); })
-      .catch(function () { sSend.disabled = sAlt.disabled = false; sMsg.textContent = 'השליחה לא הצליחה. אפשר לנסות שוב, או לשלוח בוואטסאפ.'; });
+      .catch(function (st) { sSend.disabled = sAlt.disabled = false; sMsg.textContent = st === 429 ? 'קיבלנו היום הרבה פניות, והטופס נסגר עד מחר. אפשר לשלוח בוואטסאפ.' : 'השליחה לא הצליחה. אפשר לנסות שוב, או לשלוח בוואטסאפ.'; });
   }
   function setMode() {
     mode = formOn && !mobile ? 'form' : 'wa';

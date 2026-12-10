@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800&display=swap">
-<link rel="stylesheet" href="css/style.css?v=21">
+<link rel="stylesheet" href="css/style.css?v=22">
 </head>
 <body>
 <a class="skip" href="#top">דלג לתוכן</a>
@@ -265,7 +265,7 @@
       <li>הצעת מחיר אחת לכל בעלי התפקידים, יחד או אחד אחרי השני.</li>
     </ul>
     <p>בלי התחייבות ובלי תשלום.</p>
-    <form class="lead-form start-form all-form" id="allForm">
+    <form class="lead-form start-form all-form" id="allForm" method="post">
       <label><span><b>העסק:</b> מה הוא מוכר, ולמי?</span><textarea name="sells" rows="2" maxlength="600"></textarea></label>
       <div id="allRoles"></div>
       <p class="all-add"><button class="btn ghost small" type="button" id="allAdd">＋ עוד בעל תפקיד</button> <span class="note">כותבים גם תפקידים שאתה עושה בעצמך. אפשר לכתוב שם, או רק "עובד" ו"אני".</span></p>
@@ -315,14 +315,15 @@
       <p class="ribbon">מחיר חד־פעמי למדריך של תפקיד אחד · בלי מנוי חודשי</p>
       <div class="pay">
         <div class="opt"><span class="opt-t">תשלום אחד</span><span class="opt-n">2,900 ₪</span><span class="opt-s">+ מע"מ</span></div>
-        <div class="opt"><span class="opt-t">12 תשלומים בכרטיס אשראי</span><span class="opt-n">290 ₪ <small>× 12</small></span><span class="opt-s">+ מע"מ · 3,480 ₪ + מע"מ בסך הכול</span></div>
+        <div class="opt"><span class="opt-t">12 תשלומים</span><span class="opt-n">290 ₪ <small>× 12</small></span><span class="opt-s">+ מע"מ · 3,480 ₪ + מע"מ בסך הכול</span></div>
       </div>
       <p class="incl-t">מה כלול במחיר</p>
       <ul class="incl">
         <li>שיחת היכרות ושאלות מוכנות לראיון</li>
         <li>כתיבת המדריך המלא, כולל מבחן</li>
-        <li>שנה של אחסון, כניסה אישית לכל עובד ומעקב</li>
-        <li>עדכונים קטנים במשך השנה</li>
+        <li>3 שנים של אחסון אצלנו, כניסה אישית לכל עובד ומעקב</li>
+        <li>המדריך שלך: בכל רגע, וגם אחרי 3 השנים, מורידים אותו כקובץ PDF</li>
+        <li>עדכונים קטנים במשך השנה הראשונה</li>
         <li>תמונת העסק, מתנה: <a href="#all">מי עושה מה, ומה שווה לבדוק</a></li>
       </ul>
       <div class="addon">
@@ -351,15 +352,16 @@
     <h2>שאלות ותשובות</h2>
     <details><summary>כמה זמן זה דורש ממני?</summary><p>שיחת היכרות של 20 דקות, מענה על השאלות בהקלטה או בכתיבה, וקריאה של הטיוטה. לא חייבים לענות בפעם אחת: מה שענית נשמר, וממשיכים מאותו מקום.</p></details>
     <details><summary>מי כותב את המדריך?</summary><p>אנחנו כותבים, בעזרת כלי בינה מלאכותית, ורק ממה שאמרת. מה שלא אמרת לא מומצא, הוא מסומן "להשלמה". אתה קורא ומאשר לפני שהעובד רואה משהו.</p></details>
-    <details><summary>אפשר לשלם בתשלומים?</summary><p>כן. תשלום אחד של 2,900 ₪ + מע"מ, או 12 תשלומים של 290 ₪ + מע"מ בכרטיס אשראי. בשני המקרים זה מחיר חד־פעמי למדריך, לא מנוי.</p></details>
+    <details><summary>אפשר לשלם בתשלומים?</summary><p>כן. תשלום אחד של 2,900 ₪ + מע"מ, או 12 תשלומים של 290 ₪ + מע"מ. משלמים בהעברה בנקאית ומקבלים חשבונית. בשני המקרים זה מחיר חד־פעמי למדריך, לא מנוי.</p></details>
     <details><summary>העובד צריך להתקין משהו?</summary><p>לא. הוא מקבל קישור, כותב את מספר הטלפון שלו ומקבל קוד בוואטסאפ. אין מה לזכור. המדריך נפתח בנייד ובמחשב.</p></details>
     <details><summary>זה מתאים לתחום שלי?</summary><p>כל תפקיד שאתה יכול להסביר בדיבור אפשר לכתוב: מרפאה, מוסך, משרד, חנות, חברת שירות, קבלן. המדריך בנוי מהידע שלך, לא מתבנית כללית.</p></details>
     <details><summary>יש לי כמה תפקידים בעסק. מה עושים?</summary><p>מתחילים מתפקיד אחד, זה שהכי כואב. כל תפקיד הוא מדריך נפרד, ולכל מדריך יש עלות נוספת: 2,900 ₪ + מע"מ למדריך. שלושה תפקידים הם שלושה מדריכים ושלושה תשלומים. רוצה מדריך לכל בעלי התפקידים? <a href="#all">ספר לנו מי עושה מה</a>, ונכין לך הצעה אחת לכולם.</p></details>
     <details><summary>מה זה מדריך העסק לעובד החדש?</summary><p>מדריך אחד לכל העובדים, בלי קשר לתפקיד: מי אנחנו, שעות וחופשות, למי פונים, איך מדברים עם לקוח, ומה מותר ומה אסור. אתה עונה על שאלות מוכנות, וכל עובד חדש מקבל אותו ביום הראשון. 1,490 ₪ + מע"מ, או 12 תשלומים של 149 ₪ + מע"מ. כשמזמינים אותו יחד עם מדריך תפקיד: 990 ₪ + מע"מ, או 12 תשלומים של 99 ₪ + מע"מ. <a href="#staff">עוד על זה</a>.</p></details>
+    <details><summary>כמה זמן המדריך נשאר אצלכם?</summary><p>3 שנים, בלי תשלום נוסף. בכל רגע אפשר להוריד אותו כקובץ PDF ולשמור אצלך, וכך הוא נשאר שלך גם אחרי 3 השנים.</p></details>
     <details><summary>מה אם התפקיד משתנה?</summary><p>עדכונים קטנים כלולים במשך השנה הראשונה. שולחים לנו מה השתנה, ואנחנו מעדכנים.</p></details>
     <details><summary>זה מחליף חפיפה?</summary><p>זה מקצר אותה. העובד מגיע אליך אחרי שלמד את הבסיס לבד, והזמן שלך הולך לשאלות האמיתיות ולא להסבר הראשון.</p></details>
     <details><summary>אני עובד לבד, בלי עובדים. יש לי מה לחפש כאן?</summary><p>כן. כשהתפקידים שלך כתובים, הם יורדים לך מהראש, קל לשפר אותם, והעובד הראשון שתקלוט יקבל מדריך מוכן. <a href="#solo">עוד על זה</a>.</p></details>
-    <details><summary>מה עם הסודיות של המידע שלי?</summary><p>המידע שלך נשאר שלך. אנחנו מתחייבים לסודיות בכתב, ואפשר לקבל את כל החומר או לבקש שנמחק אותו.</p></details>
+    <details><summary>מה עם הסודיות של המידע שלי?</summary><p>המידע שלך נשאר שלך. אנחנו מחויבים לדיסקרטיות מלאה, ומתחייבים לכך בכתב. את המדריך אפשר להוריד כקובץ PDF בכל רגע.</p></details>
     <details><summary>מה זה בוט התזכורות?</summary><p>שדרוג מומלץ. הבוט מזכיר לעובד את המשימות הקבועות מהמדריך. כל עובד מקבל את התזכורות אליו ומסמן מה בוצע, ואתה רואה מי עשה ומה לא. 190 ₪ + מע"מ לחודש למדריך, כולל עובד אחד; כל עובד נוסף על אותו מדריך 50 ₪ + מע"מ לחודש. מפסיקים מתי שרוצים.</p></details>
   </div>
 </section>
@@ -370,7 +372,7 @@
     <h2>התחל עכשיו: חמש שאלות קצרות</h2>
     <p>אלה השאלות הראשונות של התהליך. מה שתענה כאן נכנס לשאלון הפתיחה שלך, ולא תצטרך לענות עליו שוב. אחר כך יורם חוזר אליך.</p>
     <p id="micHint" hidden>אפשר להקליד, ואפשר לענות בדיבור: לוחצים על "🎙 הקלט" בפינת תיבת התשובה, מדברים, ולוחצים שוב לסיום.</p>
-    <form class="lead-form start-form" id="startForm">
+    <form class="lead-form start-form" id="startForm" method="post">
       <label><span class="qrow"><span><b>1.</b> מה העסק שלך מוכר, ולמי?</span></span><textarea name="sells" rows="2" maxlength="600"></textarea></label>
       <label><span class="qrow"><span><b>2.</b> כמה אנשים עובדים בעסק, ומי עושה מה?</span></span><textarea name="workers" rows="2" maxlength="300"></textarea></label>
       <label><span class="qrow"><span><b>3.</b> לאיזה תפקיד בונים את המדריך?</span></span><textarea name="role" rows="1" maxlength="300" placeholder="למשל: מזכירה, איש שירות"></textarea></label>
@@ -417,7 +419,7 @@
 </a>
 
 <dialog class="ask" id="askDlg" aria-labelledby="askT">
-  <form id="askForm">
+  <form id="askForm" method="post">
     <h2 id="askT">לכתוב ליורם</h2>
     <p class="note">ההודעה מגיעה ישר ליורם, והוא חוזר אליך לטלפון.</p>
     <label>ההודעה<textarea name="note" rows="3" maxlength="800" required></textarea></label>
@@ -433,6 +435,6 @@
   </form>
 </dialog>
 
-<script src="js/main.js?v=21"></script>
+<script src="js/main.js?v=22"></script>
 </body>
 </html>
