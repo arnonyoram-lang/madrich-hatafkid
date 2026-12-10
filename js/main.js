@@ -130,7 +130,7 @@
   var LABELS = [['name', 'שם'], ['business', 'עסק'], ['phone', 'טלפון'], ['sells', 'מה העסק מוכר ולמי'], ['workers', 'כמה עובדים ומי עושה מה'], ['role', 'התפקיד'], ['solve', 'מה אני רוצה לפתור'], ['timing', 'מתי להתחיל']];
   var mode = 'wa';
   var fromDemo = /[?&]from=demo\b/.test(location.search); // הגיע מכפתור "התחל עכשיו" שבמדריך לדוגמה
-  function fields() { var o = {}; LABELS.forEach(function (l) { o[l[0]] = sf.elements[l[0]].value.trim(); }); o.website = sf.elements.website.value; return o; }
+  function fields() { var o = {}; LABELS.forEach(function (l) { o[l[0]] = sf.elements[l[0]].value.trim(); }); o.website = sf.elements.hp_extra.value; return o; }
   function startText(o) {
     var t = fromDemo ? 'היי יורם, קראתי את המדריך לדוגמה ומילאתי "התחל עכשיו" באתר של מדריך התפקיד.' : 'היי יורם, מילאתי "התחל עכשיו" באתר של מדריך התפקיד.';
     LABELS.forEach(function (l) { if (o[l[0]]) t += '\n' + l[1] + ': ' + o[l[0]]; });
@@ -175,7 +175,7 @@
   $('#askClose').addEventListener('click', function () { dlg.close(); });
   af.addEventListener('submit', function (e) {
     e.preventDefault();
-    var o = { name: af.elements.name.value.trim(), phone: af.elements.phone.value.trim(), note: af.elements.note.value.trim(), website: af.elements.website.value, source: askSrc };
+    var o = { name: af.elements.name.value.trim(), phone: af.elements.phone.value.trim(), note: af.elements.note.value.trim(), website: af.elements.hp_extra.value, source: askSrc };
     if (!phoneOk(o.phone)) { aMsg.textContent = 'צריך מספר טלפון תקין, כדי שיורם יוכל לחזור אליך.'; af.elements.phone.focus(); return; }
     var bt = af.querySelector('button[type=submit]'); bt.disabled = true;
     sendLead(o).then(function () {
@@ -242,7 +242,7 @@
       var r = {}; Array.prototype.forEach.call(fs.querySelectorAll('[data-k]'), function (x) { r[x.dataset.k] = x.value.trim(); });
       if (r.title) roles.push(r);
     });
-    return { name: allF.elements.name.value.trim(), business: allF.elements.business.value.trim(), phone: allF.elements.phone.value.trim(), sells: allF.elements.sells.value.trim(), website: allF.elements.website.value, roles: roles, source: 'הצעה לכל התפקידים' };
+    return { name: allF.elements.name.value.trim(), business: allF.elements.business.value.trim(), phone: allF.elements.phone.value.trim(), sells: allF.elements.sells.value.trim(), website: allF.elements.hp_extra.value, roles: roles, source: 'הצעה לכל התפקידים' };
   }
   function allText(o) {
     var t = 'היי יורם, אשמח להצעה למדריך התפקיד לכל בעלי התפקידים בעסק.';

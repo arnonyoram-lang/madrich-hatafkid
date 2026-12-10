@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800&display=swap">
-<link rel="stylesheet" href="css/style.css?v=20">
+<link rel="stylesheet" href="css/style.css?v=21">
 </head>
 <body>
 <a class="skip" href="#top">דלג לתוכן</a>
@@ -25,6 +25,7 @@
 <header class="site">
   <div class="wrap bar">
     <a class="logo" href="#top"><img src="images/logo.png?v=5" alt="אנשים טובים — מדריך התפקיד" width="760" height="206"></a>
+    <a class="btn small go bar-cta" href="#start">התחל עכשיו</a>
     <button class="menu-btn" aria-label="תפריט" aria-expanded="false">☰</button>
     <nav class="nav">
       <a href="#cost">כמה זה עולה לך</a>
@@ -273,7 +274,7 @@
         <label>שם העסק<input name="business" autocomplete="organization" maxlength="120"></label>
         <label>טלפון<input name="phone" type="tel" dir="ltr" autocomplete="tel" maxlength="30" inputmode="tel"></label>
       </div>
-      <label class="hp" aria-hidden="true">אתר<input name="website" tabindex="-1" autocomplete="off"></label>
+      <label class="hp" aria-hidden="true">אתר<input name="hp_extra" tabindex="-1" autocomplete="off"></label>
       <p class="form-msg" id="allMsg" role="status" aria-live="polite"></p>
       <div class="cta-row">
         <button class="btn go" type="submit" id="allSend">לקבל הצעה לכל בעלי התפקידים</button>
@@ -351,7 +352,7 @@
     <details><summary>כמה זמן זה דורש ממני?</summary><p>שיחת היכרות של 20 דקות, מענה על השאלות בהקלטה או בכתיבה, וקריאה של הטיוטה. לא חייבים לענות בפעם אחת: מה שענית נשמר, וממשיכים מאותו מקום.</p></details>
     <details><summary>מי כותב את המדריך?</summary><p>אנחנו כותבים, בעזרת כלי בינה מלאכותית, ורק ממה שאמרת. מה שלא אמרת לא מומצא, הוא מסומן "להשלמה". אתה קורא ומאשר לפני שהעובד רואה משהו.</p></details>
     <details><summary>אפשר לשלם בתשלומים?</summary><p>כן. תשלום אחד של 2,900 ₪ + מע"מ, או 12 תשלומים של 290 ₪ + מע"מ בכרטיס אשראי. בשני המקרים זה מחיר חד־פעמי למדריך, לא מנוי.</p></details>
-    <details><summary>העובד צריך להתקין משהו?</summary><p>לא. הוא מקבל קישור, כותב את מספר הטלפון שלו ומקבל קוד בוואטסאפ. אין סיסמה לזכור. המדריך נפתח בנייד ובמחשב.</p></details>
+    <details><summary>העובד צריך להתקין משהו?</summary><p>לא. הוא מקבל קישור, כותב את מספר הטלפון שלו ומקבל קוד בוואטסאפ. אין מה לזכור. המדריך נפתח בנייד ובמחשב.</p></details>
     <details><summary>זה מתאים לתחום שלי?</summary><p>כל תפקיד שאתה יכול להסביר בדיבור אפשר לכתוב: מרפאה, מוסך, משרד, חנות, חברת שירות, קבלן. המדריך בנוי מהידע שלך, לא מתבנית כללית.</p></details>
     <details><summary>יש לי כמה תפקידים בעסק. מה עושים?</summary><p>מתחילים מתפקיד אחד, זה שהכי כואב. כל תפקיד הוא מדריך נפרד, ולכל מדריך יש עלות נוספת: 2,900 ₪ + מע"מ למדריך. שלושה תפקידים הם שלושה מדריכים ושלושה תשלומים. רוצה מדריך לכל בעלי התפקידים? <a href="#all">ספר לנו מי עושה מה</a>, ונכין לך הצעה אחת לכולם.</p></details>
     <details><summary>מה זה מדריך העסק לעובד החדש?</summary><p>מדריך אחד לכל העובדים, בלי קשר לתפקיד: מי אנחנו, שעות וחופשות, למי פונים, איך מדברים עם לקוח, ומה מותר ומה אסור. אתה עונה על שאלות מוכנות, וכל עובד חדש מקבל אותו ביום הראשון. 1,490 ₪ + מע"מ, או 12 תשלומים של 149 ₪ + מע"מ. כשמזמינים אותו יחד עם מדריך תפקיד: 990 ₪ + מע"מ, או 12 תשלומים של 99 ₪ + מע"מ. <a href="#staff">עוד על זה</a>.</p></details>
@@ -380,7 +381,7 @@
         <label>שם העסק<input name="business" autocomplete="organization" maxlength="120"></label>
         <label>טלפון<input name="phone" type="tel" dir="ltr" autocomplete="tel" maxlength="30" inputmode="tel"></label>
       </div>
-      <label class="hp" aria-hidden="true">אתר<input name="website" tabindex="-1" autocomplete="off"></label>
+      <label class="hp" aria-hidden="true">אתר<input name="hp_extra" tabindex="-1" autocomplete="off"></label>
       <p class="form-msg" id="startMsg" role="status" aria-live="polite"></p>
       <div class="cta-row">
         <button class="btn go" type="submit" id="startSend">לשלוח ליורם בוואטסאפ</button>
@@ -422,7 +423,7 @@
     <label>ההודעה<textarea name="note" rows="3" maxlength="800" required></textarea></label>
     <label>שם<input name="name" autocomplete="name" maxlength="80" required></label>
     <label>טלפון<input name="phone" type="tel" dir="ltr" autocomplete="tel" maxlength="30" required></label>
-    <label class="hp" aria-hidden="true">אתר<input name="website" tabindex="-1" autocomplete="off"></label>
+    <label class="hp" aria-hidden="true">אתר<input name="hp_extra" tabindex="-1" autocomplete="off"></label>
     <p class="form-msg" id="askMsg" role="status" aria-live="polite"></p>
     <div class="cta-row">
       <button class="btn go" type="submit">לשלוח ליורם</button>
@@ -432,6 +433,6 @@
   </form>
 </dialog>
 
-<script src="js/main.js?v=20"></script>
+<script src="js/main.js?v=21"></script>
 </body>
 </html>

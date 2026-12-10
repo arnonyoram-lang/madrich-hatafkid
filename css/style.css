@@ -376,3 +376,12 @@ dialog.ask label{display:grid;gap:.25rem;font-weight:500}
 .all-form .all-add .note{margin:0;flex:1 1 16rem}
 @media (max-width:600px){.all-form .role-top{grid-template-columns:1fr}}
 .lead-form[hidden],.start-done[hidden]{display:none}
+
+/* תיקון 10/12 (בדיקה רביעית): המספרים של שלבים 3–5 יושבים על רקע כהה, ולכן לבנים (יחס 5.3 ומעלה). */
+.steps li:nth-child(n+3)::before{color:#fff}
+/* תיקון 10/12: כשהתפריט מתקפל (מתחת ל-1200px), "התחל עכשיו" נשאר גלוי בפס העליון. בטלפון צר יש כפתור בראש העמוד. */
+.bar-cta{display:none}
+@media (max-width:1200px) and (min-width:480px){
+  .bar-cta{display:inline-flex;margin-inline-start:auto}
+  .nav .btn.go{display:none}
+}
