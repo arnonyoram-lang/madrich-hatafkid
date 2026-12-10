@@ -293,7 +293,7 @@
   // כפתור מתחת למחשבון: הפתיח כולל את השכר שהוזן.
   var ccta = $('#calc-cta'), cgo = el('a', 'btn go', 'התחל עכשיו'), cwa = el('a', 'btn ghost wa', 'לדבר עם יורם על החישוב');
   cgo.href = '#start'; cwa.dataset.src = 'המחשבון'; ccta.appendChild(cgo); ccta.appendChild(cwa);
-  function calcCta() { cwa.dataset.wa = 'היי יורם, עשיתי את החישוב באתר של מדריך התפקיד (שכר של ' + nis(Number(sal.value) || 0) + '). אשמח לדבר.'; waLink(cwa); }
+  function calcCta() { cwa.dataset.wa = 'היי יורם, עשיתי את החישוב באתר של מדריך התפקיד (שכר של ' + nis(Math.min(100000, Math.max(0, Number(sal.value) || 0))) + '). אשמח לדבר.'; waLink(cwa); }
   sal.addEventListener('input', function () { calc(); calcCta(); }); calc(); calcCta();
 })();
 
