@@ -385,3 +385,5 @@ dialog.ask label{display:grid;gap:.25rem;font-weight:500}
   .bar-cta{display:inline-flex;margin-inline-start:auto}
   .nav .btn.go{display:none}
 }
+/* 10/12: אפשרות תשלום אחת (העברה בנקאית), ולכן עמודה אחת. */
+.pay.one{grid-template-columns:1fr}
