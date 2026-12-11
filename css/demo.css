@@ -8,7 +8,7 @@ body{margin:0;background:var(--paper);color:var(--ink);font:17.5px/1.75 "Heebo",
 h2,h3,h4{line-height:1.25;margin:0;text-wrap:balance;color:var(--navy)}
 p{margin:.6em 0}
 a{color:var(--teal)}
-:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+:focus-visible{outline:3px solid #10283a;outline-offset:2px;box-shadow:0 0 0 2px #fff}
 .d-skip{position:absolute;inset-inline-start:-9999px}.d-skip:focus{inset-inline-start:8px;top:8px;z-index:99;background:#fff;padding:6px 12px}
 
 /* כפתורים */
