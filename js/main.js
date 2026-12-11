@@ -67,7 +67,7 @@
     panel.textContent = '';
 
     var fig = el('figure', 'ex-photo full'), im = el('img');
-    im.src = 'images/' + x.img + '.webp'; im.alt = x.alt; im.width = 1200; im.height = 800; im.loading = 'lazy';
+    im.src = 'images/' + x.img + '-sm.webp'; im.srcset = 'images/' + x.img + '-sm.webp 640w, images/' + x.img + '.webp 1200w'; im.sizes = '(max-width:860px) 92vw, 520px'; im.alt = x.alt; im.width = 1200; im.height = 800; im.loading = 'lazy';
     fig.appendChild(im); panel.appendChild(fig);
 
     var a = card('הגדרת התפקיד במשפט אחד', 'full');
@@ -209,7 +209,7 @@
         try { r.start(); rec = r; recBtn = bt; sMsg.textContent = ''; bt.classList.add('on'); bt.textContent = '⏹ סיום'; bt.setAttribute('aria-pressed', 'true'); }
         catch (err) { sMsg.textContent = 'ההקלטה לא הצליחה. אפשר להקליד.'; }
       });
-      field.parentNode.classList.add('has-mic'); field.parentNode.appendChild(bt);
+      var lab = field.parentNode, wrap = el('div', 'mic-wrap'); lab.classList.add('has-mic'); lab.parentNode.insertBefore(wrap, lab); wrap.appendChild(lab); wrap.appendChild(bt);
 
     });
     sf.addEventListener('submit', stopRec);

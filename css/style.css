@@ -351,12 +351,12 @@ dialog.ask label{display:grid;gap:.25rem;font-weight:500}
 .start-form{gap:1.1rem}
 .start-form .who label{font-weight:700}
 /* קו הפרדה בין שאלה לשאלה בטופס "התחל עכשיו" */
-.start-form>label:not(.hp)+label:not(.hp),.start-form .who{padding-top:1.15rem;border-top:2px solid;border-image:linear-gradient(to left,var(--teal),var(--amber) 38%,rgba(232,147,12,0) 85%) 1}
+.start-form>:is(label:not(.hp),.mic-wrap)+:is(label:not(.hp),.mic-wrap),.start-form .who{padding-top:1.15rem;border-top:2px solid;border-image:linear-gradient(to left,var(--teal),var(--amber) 38%,rgba(232,147,12,0) 85%) 1}
 .start-form{gap:1.15rem}
 /* כפתור ההקלטה: קטן, בתוך תיבת התשובה (בפינה התחתונה, בצד שמאל) */
-.start-form label.has-mic{position:relative}
-.start-form label.has-mic .mic{position:absolute;bottom:.4rem;inset-inline-end:.45rem;font-size:.78rem;font-weight:700;border-width:1px;padding:.05rem .6rem;min-height:30px;line-height:1.2;background:#f4faf7}
-.start-form label.has-mic .mic.on{background:#b3261e}
+.start-form .mic-wrap{position:relative;min-width:0}
+.start-form .mic-wrap>.mic{position:absolute;bottom:.4rem;inset-inline-end:.45rem;font-size:.78rem;font-weight:700;border-width:1px;padding:.05rem .6rem;min-height:30px;line-height:1.2;background:#f4faf7}
+.start-form .mic-wrap>.mic.on{background:#b3261e}
 .start-form label.has-mic textarea{resize:none;min-height:5.4rem;padding-bottom:2.5rem;overflow:hidden}
 .start-form label.has-mic input{padding-inline-end:5.2rem}
 /* תיבות כתיבה גדלות עם הטקסט: בלי גלילה פנימית ובלי ידית גרירה */
